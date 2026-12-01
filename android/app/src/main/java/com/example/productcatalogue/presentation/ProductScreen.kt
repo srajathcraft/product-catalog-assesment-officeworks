@@ -1,6 +1,7 @@
 
 package com.example.productcatalogue.presentation
 
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -177,11 +178,14 @@ internal fun ProductScreen(
 
     if (showForm) {
         ModalBottomSheet(
-            modifier = Modifier.imePadding(),
             onDismissRequest = {
                 showForm = false
                 vm.resetEnquiry()
-            }
+            },
+            sheetState = rememberModalBottomSheetState(
+                skipPartiallyExpanded = true
+            ),
+            modifier = Modifier.imePadding()
         ) {
             if (state.enquirySuccess) {
                 Column(
@@ -197,9 +201,7 @@ internal fun ProductScreen(
 
                     Spacer(modifier = Modifier.height(8.dp))
 
-                    Text(
-                        text = "Your enquiry has been submitted successfully."
-                    )
+                    Text("Your enquiry has been submitted successfully.")
 
                     Spacer(modifier = Modifier.height(16.dp))
 
@@ -217,14 +219,43 @@ internal fun ProductScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .verticalScroll(rememberScrollState())
                         .padding(24.dp)
                 ) {
-                    Text(
-                        text = "Product Enquiry",
-                        style = MaterialTheme.typography.headlineSmall
-                    )
+                    // Enquiry header
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(18.dp))
+                            .background(MaterialTheme.colorScheme.primaryContainer)
+                            .padding(18.dp)
+                    ) {
+                        Text(
+                            text = "LET'S CONNECT",
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary
+                        )
 
-                    Spacer(modifier = Modifier.height(12.dp))
+                        Spacer(modifier = Modifier.height(6.dp))
+
+                        Text(
+                            text = "Product Enquiry",
+                            style = MaterialTheme.typography.headlineSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer
+                        )
+
+                        Spacer(modifier = Modifier.height(6.dp))
+
+                        Text(
+                            text = "Interested in this product? Send us your enquiry and we'll get back to you.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(20.dp))
 
                     OutlinedTextField(
                         value = name,
@@ -234,6 +265,8 @@ internal fun ProductScreen(
                         singleLine = true
                     )
 
+                    Spacer(modifier = Modifier.height(10.dp))
+
                     OutlinedTextField(
                         value = email,
                         onValueChange = { email = it },
@@ -241,6 +274,8 @@ internal fun ProductScreen(
                         modifier = Modifier.fillMaxWidth(),
                         singleLine = true
                     )
+
+                    Spacer(modifier = Modifier.height(10.dp))
 
                     OutlinedTextField(
                         value = message,
@@ -256,13 +291,12 @@ internal fun ProductScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(top = 8.dp),
-                            style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.error,
                             textAlign = TextAlign.Center
                         )
                     }
 
-                    Spacer(modifier = Modifier.height(12.dp))
+                    Spacer(modifier = Modifier.height(16.dp))
 
                     Button(
                         onClick = {
