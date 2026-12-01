@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unable_to_load_product_details">Unable to load product details.</string>
+
+    <string name="search_hint_default">products</string>
+    <string name="search_button">Search</string>
+    <string name="clear_search_content_description">Clear search</string>
+
+    <string name="matching_products">Matching Products</string>
+    <string name="top_rated_products">Top Rated Products</string>
+    <string name="more_products">More Products</string>
+    <string name="no_matching_products">No matching products in this category.</string>
+    <string name="no_additional_products">No additional products.</string>
+
+    <string name="try_again">Try again</string>
+    <string name="loading_catalogue">Loading catalogue...</string>
+
+    <string name="product_details">Product Details</string>
+    <string name="enquire">Enquire</string>
+    <string name="product_enquiry">Product Enquiry</string>
+    <string name="thank_you">Thank you!</string>
+    <string name="enquiry_submitted_successfully">Your enquiry has been submitted successfully.</string>
+    <string name="done">Done</string>
+    <string name="name">Name</string>
+    <string name="email">Email</string>
+    <string name="message">Message</string>
+    <string name="submit_enquiry">Submit Enquiry</string>
+
+    <string name="back">Back</string>
+    <string name="menu">Menu</string>
+    <string name="shopping_cart">Shopping cart</string>
+</resources>

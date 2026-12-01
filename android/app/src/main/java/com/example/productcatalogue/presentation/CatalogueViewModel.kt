@@ -3,8 +3,6 @@ package com.example.productcatalogue.presentation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.productcatalogue.data.remote.dto.EnquiryRequestDto
-import com.example.productcatalogue.domain.model.CategoryProducts
-import com.example.productcatalogue.domain.model.Product
 import com.example.productcatalogue.domain.repository.ProductRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -12,25 +10,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-data class CatalogueUiState(
-    val homeLoading: Boolean = true,
-    val categoryLoading: Boolean = false,
-    val productLoading: Boolean = false,
-    val searchLoading: Boolean = false,
-
-    val error: String? = null,
-
-    val featured: List<Product> = emptyList(),
-    val categories: List<String> = emptyList(),
-
-    val categoryData: CategoryProducts? = null,
-    val searchResults: List<Product>? = null,
-    val selectedProduct: Product? = null,
-
-    val submitting: Boolean = false,
-    val enquirySuccess: Boolean = false,
-    val enquiryError: String? = null
-)
 
 @HiltViewModel
 class CatalogueViewModel @Inject constructor(
