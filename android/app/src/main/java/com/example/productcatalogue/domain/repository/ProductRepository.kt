@@ -1,0 +1,15 @@
+package com.example.productcatalogue.domain.repository
+
+import com.example.productcatalogue.data.remote.dto.EnquiryRequestDto
+import com.example.productcatalogue.data.remote.dto.EnquiryResponseDto
+import com.example.productcatalogue.domain.model.CategoryProducts
+import com.example.productcatalogue.domain.model.Product
+
+interface ProductRepository {
+    suspend fun featured(): List<Product>
+    suspend fun categories(): List<String>
+    suspend fun categoryProducts(category: String): CategoryProducts
+    suspend fun search(query: String, category: String? = null): List<Product>
+    suspend fun product(id: Int): Product
+    suspend fun enquire(id: Int, request: EnquiryRequestDto): EnquiryResponseDto
+}
