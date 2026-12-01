@@ -1,5 +1,7 @@
+
 package com.example.productcatalogue.presentation
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -8,6 +10,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -38,84 +43,101 @@ fun CategoryScreen(
         vm.loadCategory(category)
     }
 
-    Box(
+    Column(
         modifier = Modifier
             .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
     ) {
-        if (state.categoryLoading) {
-            LoadingScreen()
-        } else if (
-            state.error != null &&
-            state.categoryData == null
+        AppTopBar(
+            title = category.replaceFirstChar { it.uppercase() },
+            showBack = true,
+            onBack = onBack
+        )
+
+        Box(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxSize()
         ) {
-            ErrorText(state.error!!) {
-                vm.loadCategory(category)
-            }
-        } else {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
-                    .padding(16.dp)
-            ) {
-                AppTopBar(
-                    title = category.replaceFirstChar { it.uppercase() },
-                    showBack = true,
-                    onBack = onBack
-                )
+            when {
+                state.categoryLoading -> {
+                    LoadingScreen()
+                }
 
-                Spacer(modifier = Modifier.height(12.dp))
-
-                SearchBar(
-                    query = query,
-                    onQuery = { query = it },
-                    onSearch = { vm.search(query, category) },
-                    onClear = {
-                        query = ""
-                        vm.clearSearch()
-                    },
-                    categories = listOf(category)
-                )
-
-                Spacer(modifier = Modifier.height(16.dp))
-
-                if (state.searchResults != null) {
-                    SectionTitle("Matching Products")
-
-                    if (state.searchLoading) {
-                        androidx.compose.material3.CircularProgressIndicator()
-                    } else if (state.searchResults!!.isEmpty()) {
-                        androidx.compose.material3.Text(
-                            "No matching products in this category."
-                        )
-                    } else {
-                        ProductGrid(
-                            state.searchResults!!,
-                            onProduct
-                        )
+                state.error != null && state.categoryData == null -> {
+                    ErrorText(state.error!!) {
+                        vm.loadCategory(category)
                     }
-                } else {
-                    state.categoryData?.let { data ->
-                        SectionTitle("Top Rated Products")
+                }
 
-                        ProductGrid(
-                            data.featured,
-                            onProduct
+                else -> {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .verticalScroll(rememberScrollState())
+                            .padding(
+                                horizontal = 16.dp,
+                                vertical = 16.dp
+                            )
+                    ) {
+                        SearchBar(
+                            query = query,
+                            onQuery = { query = it },
+                            onSearch = {
+                                vm.search(query, category)
+                            },
+                            onClear = {
+                                query = ""
+                                vm.clearSearch()
+                            },
+                            categories = listOf(category)
                         )
 
-                        Spacer(modifier = Modifier.height(20.dp))
+                        Spacer(modifier = Modifier.height(16.dp))
 
-                        SectionTitle("More Products")
+                        if (state.searchResults != null) {
+                            SectionTitle("Matching Products")
 
-                        if (data.products.isEmpty()) {
-                            androidx.compose.material3.Text(
-                                "No additional products."
-                            )
+                            if (state.searchLoading) {
+                                CircularProgressIndicator()
+                            } else if (state.searchResults!!.isEmpty()) {
+                                Text(
+                                    text = "No matching products in this category.",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            } else {
+                                ProductGrid(
+                                    state.searchResults!!,
+                                    onProduct
+                                )
+                            }
                         } else {
-                            ProductGrid(
-                                data.products,
-                                onProduct
-                            )
+                            state.categoryData?.let { data ->
+                                SectionTitle("Top Rated Products")
+
+                                ProductGrid(
+                                    data.featured,
+                                    onProduct
+                                )
+
+                                Spacer(modifier = Modifier.height(20.dp))
+
+                                SectionTitle("More Products")
+
+                                if (data.products.isEmpty()) {
+                                    Text(
+                                        text = "No additional products.",
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                } else {
+                                    ProductGrid(
+                                        data.products,
+                                        onProduct
+                                    )
+                                }
+                            }
                         }
                     }
                 }

@@ -4,6 +4,8 @@
     <application
         android:name=".CatalogueApplication"
         android:allowBackup="false"
+        android:icon="@mipmap/category_cart_app_logo"
+        android:roundIcon="@mipmap/category_cart_app_logo"
         android:label="Product Catalogue"
         android:theme="@android:style/Theme.Material.Light.NoActionBar"
         android:usesCleartextTraffic="true">

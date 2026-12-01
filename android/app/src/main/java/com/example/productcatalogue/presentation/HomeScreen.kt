@@ -1,5 +1,7 @@
 package com.example.productcatalogue.presentation
 
+import com.example.productcatalogue.presentation.components.AppTopBar
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -9,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
@@ -24,9 +25,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.productcatalogue.presentation.components.AppTopBar
 import com.example.productcatalogue.presentation.components.CategoryCard
 import com.example.productcatalogue.presentation.components.ErrorText
 import com.example.productcatalogue.presentation.components.LoadingScreen
@@ -50,115 +51,135 @@ internal fun HomeScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .statusBarsPadding()
+            .background(MaterialTheme.colorScheme.background)
     ) {
 
-        // Show full-screen loading during the initial API request.
+        // Initial loading state
         if (state.homeLoading) {
             LoadingScreen()
+
         } else if (
             state.error != null &&
             state.featured.isEmpty() &&
             state.categories.isEmpty()
         ) {
 
-            // Show error if initial Home data could not be loaded.
+            // Initial loading error
             ErrorText(state.error!!) {
                 vm.loadHome()
             }
 
         } else {
-            // Main Home screen content.
+
             Column(
-                Modifier
+                 Modifier
                     .fillMaxSize()
                     .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 16.dp)
             ) {
 
-                // Screen title
+                // Full-width forest-green top bar
                 AppTopBar(
                     title = "Product Catalogue",
                     showBack = false,
                     onBack = {}
                 )
+                Spacer(modifier = Modifier.height(6.dp))
 
-                Text(
-                    text = "Discover products you'll love",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+                // Main content with horizontal spacing
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp)
+                ) {
 
-                Spacer(modifier = Modifier.height(20.dp))
+                    Text(
+                        text = "Discover products you'll love",
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onBackground
+                    )
 
-                Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(4.dp))
 
-                // Global catalogue search
-                SearchBar(
-                    query = query,
-                    onQuery = { query = it },
-                    onSearch = { vm.search(query) },
-                    onClear = {
-                        query = ""
-                        vm.clearSearch()
-                    },
-                    categories = state.categories
-                )
+                    Text(
+                        text = "Browse categories and find your favourites.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
 
-                Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(27.dp))
 
-                // Search results
-                if (state.searchResults != null) {
+                    // Global catalogue search
+                    SearchBar(
+                        query = query,
+                        onQuery = { query = it },
+                        onSearch = { vm.search(query) },
+                        onClear = {
+                            query = ""
+                            vm.clearSearch()
+                        },
+                        categories = state.categories
+                    )
 
-                    SectionTitle("Search Results")
+                    Spacer(modifier = Modifier.height(16.dp))
 
-                    if (state.searchLoading) {
-                        CircularProgressIndicator()
-                    } else if (state.searchResults!!.isEmpty()) {
-                        Text("No matching products found.")
+                    // Search results
+                    if (state.searchResults != null) {
+
+                        SectionTitle("Search Results")
+
+                        if (state.searchLoading) {
+                            CircularProgressIndicator(
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                        } else if (state.searchResults!!.isEmpty()) {
+                            Text(
+                                text = "No matching products found.",
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        } else {
+                            ProductGrid(
+                                state.searchResults!!,
+                                onProduct
+                            )
+                        }
+
                     } else {
+
+                        // Category section
+                        SectionTitle("Shop by Category")
+
+                        LazyRow(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            contentPadding = PaddingValues(
+                                horizontal = 2.dp,
+                                vertical = 4.dp
+                            )
+                        ) {
+                            items(
+                                items = state.categories,
+                                key = { category -> category }
+                            ) { category ->
+                                CategoryCard(
+                                    category = category,
+                                    onClick = {
+                                        onCategory(category)
+                                    }
+                                )
+                            }
+                        }
+
+                        Spacer(modifier = Modifier.height(24.dp))
+
+                        // Featured products
+                        SectionTitle("Featured Products")
+
                         ProductGrid(
-                            state.searchResults!!,
+                            state.featured,
                             onProduct
                         )
                     }
-
-                } else {
-
-                    // Category section
-                    SectionTitle("Shop by Category")
-
-
-                    LazyRow(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                        contentPadding = PaddingValues(
-                            horizontal = 2.dp,
-                            vertical = 4.dp
-                        )
-                    ) {
-                        items(
-                            items = state.categories,
-                            key = { category -> category }
-                        ) { category ->
-                            CategoryCard(
-                                category = category,
-                                onClick = {
-                                    onCategory(category)
-                                }
-                            )
-                        }
-                    }
-
-                    Spacer(modifier = Modifier.height(24.dp))
-
-                    // Featured products
-                    SectionTitle("Featured Products")
-
-                    ProductGrid(
-                        state.featured,
-                        onProduct
-                    )
                 }
             }
         }

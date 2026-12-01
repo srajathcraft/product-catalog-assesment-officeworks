@@ -1,3 +1,4 @@
+
 package com.example.productcatalogue.presentation.components
 
 import androidx.compose.animation.Crossfade
@@ -13,6 +14,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -96,7 +98,9 @@ fun SearchBar(
                     IconButton(onClick = onClear) {
                         Icon(
                             imageVector = Icons.Default.Close,
-                            contentDescription = stringResource(R.string.clear_search_content_description)
+                            contentDescription = stringResource(
+                                R.string.clear_search_content_description
+                            )
                         )
                     }
                 }
@@ -126,6 +130,12 @@ fun SearchBar(
             onClick = onSearch,
             enabled = query.isNotBlank(),
             shape = RoundedCornerShape(16.dp),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary,
+                disabledContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                disabledContentColor = MaterialTheme.colorScheme.primary
+            ),
             contentPadding = PaddingValues(
                 horizontal = 16.dp,
                 vertical = 16.dp

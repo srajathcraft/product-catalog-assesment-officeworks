@@ -4,4 +4,6 @@ import android.app.Application
 import dagger.hilt.android.HiltAndroidApp
 
 @HiltAndroidApp
-class CatalogueApplication : Application()
+class CatalogueApplication : Application() {
+
+}
