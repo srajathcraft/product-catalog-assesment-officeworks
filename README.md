@@ -251,6 +251,8 @@ Open a terminal in the `backend` directory.
 
 Run:
 
+in-case admin isn't having direct access then use **npm.cmd** instead of **npm**
+
 ```bash
 npm run dev
 ```
