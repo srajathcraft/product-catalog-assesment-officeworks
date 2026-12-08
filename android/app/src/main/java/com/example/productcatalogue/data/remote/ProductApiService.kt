@@ -3,7 +3,7 @@ package com.example.productcatalogue.data.remote
 import com.example.productcatalogue.data.remote.dto.*
 import retrofit2.http.*
 
-interface ProductApiService {
+interface ProductsApiService {
     @GET("api/products/featured")
     suspend fun getFeaturedProducts(): List<ProductDto>
 

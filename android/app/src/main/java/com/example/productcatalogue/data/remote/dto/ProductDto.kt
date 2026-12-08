@@ -1,7 +1,6 @@
 package com.example.productcatalogue.data.remote.dto
 
-import com.example.productcatalogue.domain.model.Product
-import com.google.gson.annotations.SerializedName
+import com.example.productcatalogue.domain.model.Products
 
 data class ProductDto(
     val id: Int,
@@ -12,19 +11,24 @@ data class ProductDto(
     val image: String,
     val rating: RatingDto?
 ) {
-    fun toDomain() = Product(
-        id = id,
-        title = title,
-        price = price,
-        description = description,
-        category = category,
-        imageUrl = image,
-        rating = rating?.rate ?: 0.0,
-        ratingCount = rating?.count ?: 0
-    )
+    fun toDomain(): Products {
+        return Products(
+            id = id,
+            title = title,
+            price = price,
+            description = description,
+            category = category,
+            imageUrl = image,
+            rating = rating?.rate ?: 0.0,
+            ratingCount = rating?.count ?: 0
+        )
+    }
 }
 
-data class RatingDto(val rate: Double, val count: Int)
+data class RatingDto(
+    val rate: Double,
+    val count: Int
+)
 
 data class CategoryProductsDto(
     val featured: List<ProductDto>,

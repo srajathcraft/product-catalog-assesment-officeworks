@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -26,14 +25,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
-import com.example.productcatalogue.domain.model.Product
+import com.example.productcatalogue.domain.model.Products
 
 @Composable
 fun ProductGrid(
-    products: List<Product>,
+    products: List<Products>,
     onProduct: (Int) -> Unit
 ) {
-    products.chunked(2).forEach { rowProducts: List<Product> ->
+    products.chunked(2).forEach { rowProducts: List<Products> ->
 
         Row(
             modifier = Modifier.fillMaxWidth(),

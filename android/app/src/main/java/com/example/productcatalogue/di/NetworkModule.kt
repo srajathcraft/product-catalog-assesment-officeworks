@@ -1,7 +1,7 @@
 package com.example.productcatalogue.di
 
 import com.example.productcatalogue.BuildConfig
-import com.example.productcatalogue.data.remote.ProductApiService
+import com.example.productcatalogue.data.remote.ProductsApiService
 import com.example.productcatalogue.data.repository.ProductRepositoryImpl
 import com.example.productcatalogue.domain.repository.ProductRepository
 import dagger.Binds
@@ -9,7 +9,6 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
-import dagger.hilt.android.qualifiers.ApplicationContext
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
@@ -40,8 +39,8 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideProductApi(retrofit: Retrofit): ProductApiService =
-        retrofit.create(ProductApiService::class.java)
+    fun provideProductApi(retrofit: Retrofit): ProductsApiService =
+        retrofit.create(ProductsApiService::class.java)
 }
 
 @Module
